@@ -19,7 +19,15 @@ jobs:
         with:
           toolchain: stable
           profile: minimal
-          override: true
+          override: true'
+
+      - name: Install GTK and build dependencies
+        run: |
+          sudo apt update
+          sudo apt install -y \
+            libgtk-4-dev \
+            libglib2.0-dev \
+            pkg-config
 
       - name: Build release binary
         run: cargo build --release
