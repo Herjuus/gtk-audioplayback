@@ -15,6 +15,15 @@ I was setting up my Wii when i realized my capture card doesnt support linux. So
 
 ### x86
 
+```bash
+bash <(curl -sL https://raw.githubusercontent.com/herjuus/gtk-audioplayback/main/install.sh)
+```
+
+Flags:
+
+- `--minimal` - Install only the binary (No .desktop file)
+- `-v` `--version <tag>` - Install a specific version (Default: latest)
+
 ### ARM
 
 No prebuildt binary for ARM. Build yourself.
@@ -23,6 +32,7 @@ No prebuildt binary for ARM. Build yourself.
 
 ```bash
 cargo build --release
+cp target/release/gtk-audioplayback ~/.local/bin/
 ```
 
 ### Requirements
