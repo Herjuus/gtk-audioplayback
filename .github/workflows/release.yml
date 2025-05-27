@@ -1,5 +1,8 @@
 name: Release Build
 
+permissions:
+  contents: write
+
 on:
   push:
     tags:
@@ -36,7 +39,7 @@ jobs:
         run: |
           mkdir dist
           cp target/release/gtk-audioplayback dist/
-          tar -czf gtk-audioplayback-x86_64.tar.gz -C dist gtk-audioplayback
+          tar -czf dist/gtk-audioplayback-x86_64.tar.gz -C dist gtk-audioplayback
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
