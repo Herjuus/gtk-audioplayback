@@ -1,7 +1,7 @@
 mod playback_controller;
 
 use gtk::{
-    Application, ApplicationWindow, DropDown, Orientation, Scale, StringList, Switch,
+    Application, ApplicationWindow, DropDown, Orientation, StringList, Switch,
     gio::prelude::{ApplicationExt, ApplicationExtManual},
     glib::{self},
     prelude::{BoxExt, GtkWindowExt, WidgetExt},
