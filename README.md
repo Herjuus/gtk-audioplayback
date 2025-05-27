@@ -3,8 +3,6 @@
 
 ![screenshot](images/screenshot.png)
 
----
-
 ## What
 
 GTK-AudioPlayback is a tiny Rust/GTK4 application that lets you route an audio input device (like a microphone, capture device, or AV console input) to your system’s speakers via PipeWire.
@@ -13,8 +11,6 @@ GTK-AudioPlayback is a tiny Rust/GTK4 application that lets you route an audio i
 
 I was setting up my Wii when i realized my capture card doesnt support linux. So i had to find another solution to get sound while talking on discord, listening to music etc. Which was pw-loopback. But i got tired of writing pw-loopback and changing default devices really fast so i made this.
 
----
-
 ## Installation
 
 ### x86
@@ -22,8 +18,6 @@ I was setting up my Wii when i realized my capture card doesnt support linux. So
 ### ARM
 
 No prebuildt binary for ARM. Build yourself.
-
----
 
 ## Build from source
 
