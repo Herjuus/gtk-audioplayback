@@ -1,0 +1,36 @@
+name: Release Build
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Set up Rust
+        uses: actions-rs/toolchain@v1
+        with:
+          toolchain: stable
+          profile: minimal
+          override: true
+
+      - name: Build release binary
+        run: cargo build --release
+
+      - name: Compress binary
+        run: |
+          mkdir dist
+          cp target/release/gtk-audioplayback dist/
+          tar -czf gtk-audioplayback-x86_64.tar.gz -C dist gtk-audioplayback
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/gtk-audioplayback-x86_64.tar.gz
