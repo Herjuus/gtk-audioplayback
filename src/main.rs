@@ -15,6 +15,8 @@ use std::{
     time::Duration,
 };
 
+/// Also the icon name (data/icons) and the installed .desktop file name.
+const APP_ID: &str = "me.herjuus.gtk-audioplayback";
 const DEFAULT_OUTPUT_LABEL: &str = "System default";
 
 struct State {
@@ -53,9 +55,7 @@ impl AppCtx {
 }
 
 fn main() -> glib::ExitCode {
-    let app = Application::builder()
-        .application_id("me.herjuus.gtk-audioplayback")
-        .build();
+    let app = Application::builder().application_id(APP_ID).build();
     app.connect_activate(build_ui);
     app.run()
 }
@@ -142,6 +142,7 @@ fn build_ui(app: &Application) {
     let window = ApplicationWindow::builder()
         .application(app)
         .title("AudioPlayback")
+        .icon_name(APP_ID)
         .child(&grid)
         .build();
 

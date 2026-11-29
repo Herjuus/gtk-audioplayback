@@ -3,9 +3,11 @@ set -euo pipefail
 
 REPO="herjuus/gtk-audioplayback"
 APP_NAME="gtk-audioplayback"
+APP_ID="me.herjuus.gtk-audioplayback"
 LAUNCHER_NAME="Audio Playback"
 INSTALL_BIN="$HOME/.local/bin"
 INSTALL_DESKTOP="$HOME/.local/share/applications"
+INSTALL_ICONS="$HOME/.local/share/icons/hicolor"
 VERSION=""
 MINIMAL=false
 
@@ -48,17 +50,33 @@ echo "✅ Installed $APP_NAME to $INSTALL_BIN"
 if [ "$MINIMAL" = false ]; then
   mkdir -p "$INSTALL_DESKTOP"
 
+  ICON="audio-input-microphone"
+  if [ -d icons/hicolor ]; then
+    echo "🎨 Installing icons..."
+    mkdir -p "$INSTALL_ICONS"
+    cp -r icons/hicolor/. "$INSTALL_ICONS/"
+    # Only refresh an existing cache; creating one would hide icons added later.
+    if [ -f "$INSTALL_ICONS/icon-theme.cache" ]; then
+      gtk-update-icon-cache -q -t "$INSTALL_ICONS" 2>/dev/null || true
+    fi
+    ICON="$APP_ID"
+  fi
+
   echo "🖥️  Installing .desktop launcher..."
 
-  cat <<EOF > "$INSTALL_DESKTOP/${APP_NAME}.desktop"
+  # The file name must match the application ID so GNOME can match the
+  # running window (Wayland app_id) to this launcher and its icon.
+  rm -f "$INSTALL_DESKTOP/${APP_NAME}.desktop"
+  cat <<EOF > "$INSTALL_DESKTOP/${APP_ID}.desktop"
 [Desktop Entry]
 Type=Application
 Name=$LAUNCHER_NAME
 Comment=Lazy GUI wrapper for pw-loopback
 Exec=$INSTALL_BIN/$APP_NAME
-Icon=audio-input-microphone
+Icon=$ICON
 Terminal=false
-Categories=Audio;Utility;
+Categories=AudioVideo;Audio;
+StartupNotify=true
 EOF
 
     update-desktop-database "$HOME/.local/share/applications" 2>/dev/null || true
