@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Audio Playback
+Comment=Lazy GUI wrapper for pw-loopback
+Exec=gtk-audioplayback
+Icon=me.herjuus.gtk-audioplayback
+Terminal=false
+Categories=AudioVideo;Audio;
+Keywords=pipewire;loopback;monitor;
+StartupNotify=true

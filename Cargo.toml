@@ -2,6 +2,25 @@
 name = "gtk-audioplayback"
 version = "0.1.0"
 edition = "2024"
+description = "Lazy GUI wrapper for pw-loopback"
+repository = "https://github.com/herjuus/gtk-audioplayback"
+readme = "README.md"
+
+[package.metadata.deb]
+maintainer = "herjuus <herjus420@gmail.com>"
+section = "sound"
+priority = "optional"
+depends = ["$auto", "pipewire-bin"]
+extended-description = """\
+Small GTK4 front-end for pw-loopback: route a PipeWire input to an output \
+with a chosen latency, e.g. to monitor a guitar interface."""
+assets = [
+    ["target/release/gtk-audioplayback", "usr/bin/", "755"],
+    ["data/me.herjuus.gtk-audioplayback.desktop", "usr/share/applications/", "644"],
+    ["data/icons/hicolor/scalable/apps/me.herjuus.gtk-audioplayback.svg", "usr/share/icons/hicolor/scalable/apps/", "644"],
+    ["data/icons/hicolor/symbolic/apps/me.herjuus.gtk-audioplayback-symbolic.svg", "usr/share/icons/hicolor/symbolic/apps/", "644"],
+    ["README.md", "usr/share/doc/gtk-audioplayback/", "644"],
+]
 
 [dependencies]
 gtk = { version = "0.9.6", package = "gtk4", features = ["v4_6"] }
