@@ -54,3 +54,9 @@ cp target/release/gtk-audioplayback ~/.local/bin/
 - PipeWire (with `pw-loopback`)
 - Rust (to build)
 - GTK4
+
+## License
+
+The changes made in this fork are licensed under the MIT License (see [LICENSE](LICENSE)).
+The original code by [herjuus](https://github.com/herjuus/gtk-audioplayback) was published
+without a license and remains under its author's terms.

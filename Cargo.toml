@@ -3,6 +3,7 @@ name = "gtk-audioplayback"
 version = "0.1.0"
 edition = "2024"
 description = "Lazy GUI wrapper for pw-loopback"
+license = "MIT"
 repository = "https://github.com/herjuus/gtk-audioplayback"
 readme = "README.md"
 
@@ -10,6 +11,8 @@ readme = "README.md"
 maintainer = "herjuus <herjus420@gmail.com>"
 section = "sound"
 priority = "optional"
+license-file = ["LICENSE", "0"]
+copyright = "2025 herjuus (original code, unlicensed), 2026 Krzysztof Krzyżaniak (fork changes, MIT)"
 depends = ["$auto", "pipewire-bin"]
 extended-description = """\
 Small GTK4 front-end for pw-loopback: route a PipeWire input to an output \
