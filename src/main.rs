@@ -92,6 +92,10 @@ fn build_ui(app: &Application) {
     let status = Label::builder()
         .xalign(0.0)
         .wrap(true)
+        .wrap_mode(gtk::pango::WrapMode::WordChar)
+        // Without a cap, the natural width is the whole message on one line and the
+        // window's height-for-width measurement goes inconsistent when it changes.
+        .max_width_chars(40)
         .css_classes(["dim-label"])
         .build();
 
@@ -134,7 +138,6 @@ fn build_ui(app: &Application) {
     let window = ApplicationWindow::builder()
         .application(app)
         .title("AudioPlayback")
-        .resizable(false)
         .child(&grid)
         .build();
 
