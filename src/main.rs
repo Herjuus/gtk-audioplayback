@@ -88,7 +88,11 @@ fn build_ui(app: &Application) {
         .build();
 
     let refresh = Button::with_label("Refresh devices");
-    let toggle = Switch::builder().valign(gtk::Align::Center).build();
+    // Without halign the switch stretches across the (expanding) grid column.
+    let toggle = Switch::builder()
+        .halign(gtk::Align::Start)
+        .valign(gtk::Align::Center)
+        .build();
     let status = Label::builder()
         .xalign(0.0)
         .wrap(true)
