@@ -39,7 +39,8 @@ jobs:
         run: |
           mkdir dist
           cp target/release/gtk-audioplayback dist/
-          tar -czf dist/gtk-audioplayback-x86_64.tar.gz -C dist gtk-audioplayback
+          cp -r data/icons dist/icons
+          tar -czf dist/gtk-audioplayback-x86_64.tar.gz -C dist gtk-audioplayback icons
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <!-- Base with darker lip -->
+  <rect x="14" y="18" width="100" height="100" rx="26" fill="#1a5fb4"/>
+  <rect x="14" y="12" width="100" height="100" rx="26" fill="#3584e4"/>
+  <path d="M40 12h48a26 26 0 0 1 26 26v2a26 26 0 0 0-26-26H40a26 26 0 0 0-26 26v-2a26 26 0 0 1 26-26z" fill="#99c1f1" opacity=".55"/>
+  <!-- Loop: two arrows chasing each other -->
+  <g transform="translate(0 -2)">
+    <g fill="none" stroke="#1a5fb4" stroke-width="9" stroke-linecap="round" opacity=".35" transform="translate(0 3)">
+      <path d="M38.6 50.2A28 28 0 0 1 89.4 50.2"/>
+      <path d="M89.4 73.8A28 28 0 0 1 38.6 73.8"/>
+    </g>
+    <g fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round">
+      <path d="M38.6 50.2A28 28 0 0 1 89.4 50.2"/>
+      <path d="M89.4 73.8A28 28 0 0 1 38.6 73.8"/>
+    </g>
+    <g fill="#ffffff" stroke="#ffffff" stroke-width="2" stroke-linejoin="round">
+      <path d="M97.5 46.4L94.5 61.1L81.3 54z"/>
+      <path d="M30.5 77.6L33.5 62.9L46.7 70z"/>
+    </g>
+    <!-- Sound bars -->
+    <g fill="#ffffff">
+      <rect x="53" y="55" width="5.5" height="14" rx="2.75"/>
+      <rect x="61.25" y="47" width="5.5" height="30" rx="2.75"/>
+      <rect x="69.5" y="55" width="5.5" height="14" rx="2.75"/>
+    </g>
+  </g>
+</svg>
